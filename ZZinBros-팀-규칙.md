@@ -10,3 +10,4 @@
 - git 커밋은 한글 커밋으로, prefix는 영어로 합니다. <br>
 (참고 : https://meetup.toast.com/posts/106, https://gist.github.com/abravalheri/34aeb7b18d61392251a2)
 - git branch는 master -> develop -> feat 의 3 depth로 관리합니다.
+- 설정 파일은 yml 형식으로 합니다.
