@@ -15,4 +15,5 @@ timedatectl list-timezones
 sudo timedatectl set-timezone Asia/Seoul
 ```
 <br>
-참고 reference : https://linuxize.com/post/how-to-set-or-change-timezone-on-ubuntu-18-04/
+
+참고 : https://linuxize.com/post/how-to-set-or-change-timezone-on-ubuntu-18-04/
