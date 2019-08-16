@@ -1,1 +1,0 @@
-참고 reference : https://linuxize.com/post/how-to-set-or-change-timezone-on-ubuntu-18-04/
