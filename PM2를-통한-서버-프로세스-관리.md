@@ -39,7 +39,6 @@ module.exports = {
       SPRING_PROFILES_ACTIVE: "deploy"
     },
     watch: ["/var/lib/jenkins/workspace/demo-test/out/"],
-    watch_delay: 2000,
     restart_delay: 10000,
     max_restarts: 10,
     kill_retry_time: 10000,
@@ -59,7 +58,6 @@ module.exports = {
 * `env`: 서버 프로그램을 실행할 때 사용할 환경 변수입니다.
 * `SPRING_PROFILES_ACTIVE`: 이건 Spring 프레임워크에서 사용하는 환경 변수입니다. 어느 프로파일을 사용할지 결정합니다. 현재 배포 환경에서는 `deploy`를 사용하기로 하였습니다.
 * `watch`: 파일 변경을 감시할 디렉터리의 목록입니다. 프로젝트의 최상위 디렉터리를 지정하면 하위 디렉터리의 변경 사항까지 모두 감시할 수 있습니다. 만약 Jenkins 작업 디렉터리의 `build/libs/` 디렉터리만 감시하도록 할 경우, `clean build`로 인해 감시중이던 디렉터리가 삭제되므로 이후 변경 사항을 감지하지 못하는 경우가 있습니다.
-* `watch_delay`: 파일 변경을 감시할 시간 간격입니다. 단위는 밀리초(ms)입니다.
 * `restart_delay`: 재시작할 때 둘 시간 간격입니다. 단위는 밀리초(ms)입니다.
 * `max_restarts`: 만약 빌드된 서버 프로그램에 심각한 문제가 있다면 아무리 다시 실행시켜도 계속해서 죽을 것입니다. 그럴 경우를 대비하여, 서버 프로그램이 연속으로 몇 번 이상 죽을 경우 더 이상 재시작을 하지 않는 기능이 있습니다. 이것은 그 횟수 한도입니다.
 * `max_memery_restart`: 실행시킨 서버 프로그램이 지정된 메모리 한도를 초과하면 재시작하게 하는 옵션입니다.
