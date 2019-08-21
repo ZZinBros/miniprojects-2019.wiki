@@ -1,11 +1,13 @@
 ## install
+Jenkins는 JVM 위에서 돌아가는 서비스입니다. 우리가 만드는 서버 애플리케이션도 JVM 위에서 돌아가므로, 먼저 Java를 설치해줘야 합니다.
+
 - OpenJDK 설치
 ```Shell
 sudo apt update
 sudo apt install openjdk-8-jdk
 ```
 
-대안으로 OpenJDK의 구현체 중 하나인 Zulu JDK를 사용할 수도 있습니다. 기본 OpenJDK보다 성능이 더 좋다고 합니다.
+대안으로 OpenJDK의 구현체 중 하나인 Zulu JDK를 사용할 수도 있습니다. 기본 OpenJDK보다 성능이 더 좋다고 합니다. 둘 중 하나만 설치해주면 됩니다.
 ```Shell
 sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys 0xB1998361219BD9C9
 sudo apt-add-repository 'deb http://repos.azulsystems.com/ubuntu stable main'
