@@ -32,16 +32,16 @@ module.exports = {
     cwd: ".",
     interpreter: "/usr/bin/java",
     interpreter_args: "-jar",
-    script: "/var/lib/jenkins/workspace/demo-test/build/libs/zzinbros-0.0.1-SNAPSHOT.jar",
+    script: "/var/lib/jenkins/workspace/demo-test/out/zzinbros-0.0.1-SNAPSHOT.jar",
     args: [],
     env: {
       PORT: 8080,
       SPRING_PROFILES_ACTIVE: "deploy"
     },
-    watch: ["/var/lib/jenkins/workspace/demo-test/"],
+    watch: ["/var/lib/jenkins/workspace/demo-test/out/"],
     watch_delay: 2000,
     restart_delay: 10000,
-    max_restarts: 100,
+    max_restarts: 10,
     kill_retry_time: 10000,
     max_memory_restart: "2G"
   }]
@@ -58,7 +58,7 @@ module.exports = {
 * `args`: 서버 프로그램에 뭔가 실행 인자를 넘겨줘야 할 때 사용합니다.
 * `env`: 서버 프로그램을 실행할 때 사용할 환경 변수입니다.
 * `SPRING_PROFILES_ACTIVE`: 이건 Spring 프레임워크에서 사용하는 환경 변수입니다. 어느 프로파일을 사용할지 결정합니다. 현재 배포 환경에서는 `deploy`를 사용하기로 하였습니다.
-* `watch`: 파일 변경을 감시할 디렉터리의 목록입니다. 프로젝트의 최상위 디렉터리를 지정하면 하위 디렉터리의 변경 사항까지 모두 감시할 수 있습니다. 만약 JAR 파일만 감시하도록 할 경우, 빌드를 감지하지 못하는 경우가 있습니다.
+* `watch`: 파일 변경을 감시할 디렉터리의 목록입니다. 프로젝트의 최상위 디렉터리를 지정하면 하위 디렉터리의 변경 사항까지 모두 감시할 수 있습니다. 만약 Jenkins 작업 디렉터리의 `build/libs/` 디렉터리만 감시하도록 할 경우, `clean build`로 인해 감시중이던 디렉터리가 삭제되므로 이후 변경 사항을 감지하지 못하는 경우가 있습니다.
 * `watch_delay`: 파일 변경을 감시할 시간 간격입니다. 단위는 밀리초(ms)입니다.
 * `restart_delay`: 재시작할 때 둘 시간 간격입니다. 단위는 밀리초(ms)입니다.
 * `max_restarts`: 만약 빌드된 서버 프로그램에 심각한 문제가 있다면 아무리 다시 실행시켜도 계속해서 죽을 것입니다. 그럴 경우를 대비하여, 서버 프로그램이 연속으로 몇 번 이상 죽을 경우 더 이상 재시작을 하지 않는 기능이 있습니다. 이것은 그 횟수 한도입니다.
@@ -133,7 +133,7 @@ pm2 save
 만약에 Node.js 버전이 업데이트된 경우, `pm2 unstartup`으로 자동 시작을 해제한 뒤 다시 `pm2 startup`을 해줘야 합니다.
 
 ## 기타
- * Jenkins를 통해 1번 빌드할 때마다 PM2의 restart count는 5~6번 이상 올라갑니다.
+ * Jenkins에서 빌드에 실패하는 경우, 마지막으로 성공한 빌드의 결과물을 재실행 없이 계속 실행합니다.
  * 서버 애플리케이션에서 MySQL에 의존하고 있으므로, MySQL과 연결되지 않으면 서버가 제대로 올라가지 않습니다.
  * 혹시 PM2가 아닌 다른 경로로 먼저 서버를 띄우면 8080 포트를 점유하므로 서버가 올라가는 데 문제가 생길 수 있습니다. 반대로, PM2에 의해 서버가 떠 있을 때 수동으로 서버를 띄우는 것도 안 될 겁니다.
  * 현재는 로그가 `/home/ubuntu/` 디렉터리 및 그 하위의 `.pm2/logs/`에 저장되고 있습니다. 추후 로그 관련 설정을 변경하면 이 위치는 바뀔 수 있습니다.
