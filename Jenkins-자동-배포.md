@@ -1,39 +1,49 @@
-### install
-- open jdk 설치
-```
+## install
+- OpenJDK 설치
+```Shell
 sudo apt update
 sudo apt install openjdk-8-jdk
 ```
 
-- jenkins 설치
+대안으로 OpenJDK의 구현체 중 하나인 Zulu JDK를 사용할 수도 있습니다. 기본 OpenJDK보다 성능이 더 좋다고 합니다.
+```Shell
+sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys 0xB1998361219BD9C9
+sudo apt-add-repository 'deb http://repos.azulsystems.com/ubuntu stable main'
+sudo apt-get update
+sudo apt-get install zulu-11
 ```
+
+- jenkins 설치
+```Shell
 wget -q -O - https://pkg.jenkins.io/debian/jenkins.io.key | sudo apt-key add -
 sudo sh -c 'echo deb https://pkg.jenkins.io/debian-stable binary/ > /etc/apt/sources.list.d/jenkins.list'
 sudo apt-get update
 sudo apt-get install jenkins
 ```
-젠킨스를 AWS instance에 설치하면 8080 port에 젠킨스가 뜹니다. 8080 port로 접근하면 password를 입력하는 페이지가 나오고,
-AWS instance 어디에 jenkins password가 저장되어있는지 알려줍니다. 복사해서 붙여넣기 하고 설치하면 끝!
+참고:
+https://wiki.jenkins.io/display/JENKINS/Installing+Jenkins+on+Ubuntu
 
-### jenkins configure
-execute shell에 아래 코드만 넣어줍니다
-```
-sudo sh /home/ubuntu/project_name/deploy.sh
+젠킨스를 AWS instance에 설치하면 기본적으로 8080 port에 젠킨스가 뜹니다. 8080 port로 접근하면 password를 입력하는 페이지가 나오고, AWS instance 어디에 최초 password가 저장되어 있는지 알려줍니다. 복사해서 붙여넣기 하고 설치하면 끝!
+
+젠킨스 기본 포트 8080을 바꾸려면 `/etc/default/jenkins`의 설정 파일에서 `HTTP_PORT` 설정값을 고쳐줘야 합니다. 우리는 **8000**을 사용합니다.
+
+## 빌드 환경 설정
+Build를 위한 Execute Shell 명령어는 다음을 사용합니다. 빌드 이후 실행 등은 전적으로 PM2에 의존합니다.
+```Shell
+$WORKSPACE/gradlew clean build
 ```
 
-### jenkins에 sudo 권한 주기
-아래 명령어로 visudo 파일을 열어 sudo 권한 설정
-```
+## jenkins에 `sudo` 권한 주기
+현재는 jenkins에서 root 권한을 사용할 필요가 없지만, 필요하다면 아래 명령어로 visudo 파일을 열어 sudo 권한 설정을 해주면 됩니다.
+```Shell
 sudo visudo
 ```
 ```
 # User privileges specification
 jenkins ALL=(ALL:ALL) NOPASSWD: ALL
 ```
-설정 방법 참고 : http://labs.ssen.name/Server/Jenkins/Jenkins%EC%97%90%EC%84%9C%20sudo%20%EA%B6%8C%ED%95%9C%EC%9D%84%20%EC%8B%A4%ED%96%89%EC%8B%9C%ED%82%A4%EA%B8%B0.html
+참고: http://labs.ssen.name/Server/Jenkins/Jenkins%EC%97%90%EC%84%9C%20sudo%20%EA%B6%8C%ED%95%9C%EC%9D%84%20%EC%8B%A4%ED%96%89%EC%8B%9C%ED%82%A4%EA%B8%B0.html
 
-이렇게 설정해주고, deploy.sh를 작성해서 project directory 안에 넣어주면 끝!
-
-### Webhook 관련 설정
-하단 블로그 참고<br>
-https://jojoldu.tistory.com/139 
+## Webhook 관련 설정
+참고:
+https://jojoldu.tistory.com/139
