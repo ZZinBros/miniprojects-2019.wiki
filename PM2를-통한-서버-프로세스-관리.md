@@ -35,7 +35,8 @@ module.exports = {
     script: "/var/lib/jenkins/workspace/demo-test/build/libs/zzinbros-0.0.1-SNAPSHOT.jar",
     args: [],
     env: {
-      PORT: 8080
+      PORT: 8080,
+      SPRING_PROFILES_ACTIVE: "deploy"
     },
     watch: ["/var/lib/jenkins/workspace/demo-test/"],
     watch_delay: 2000,
@@ -56,6 +57,7 @@ module.exports = {
 * `script`: 실제로 실행해야 할 서버 프로그램의 위치입니다.
 * `args`: 서버 프로그램에 뭔가 실행 인자를 넘겨줘야 할 때 사용합니다.
 * `env`: 서버 프로그램을 실행할 때 사용할 환경 변수입니다.
+* `SPRING_PROFILES_ACTIVE`: 이건 Spring 프레임워크에서 사용하는 환경 변수입니다. 어느 프로파일을 사용할지 결정합니다. 현재 배포 환경에서는 `deploy`를 사용하기로 하였습니다.
 * `watch`: 파일 변경을 감시할 디렉터리의 목록입니다. 프로젝트의 최상위 디렉터리를 지정하면 하위 디렉터리의 변경 사항까지 모두 감시할 수 있습니다. 만약 JAR 파일만 감시하도록 할 경우, 빌드를 감지하지 못하는 경우가 있습니다.
 * `watch_delay`: 파일 변경을 감시할 시간 간격입니다. 단위는 밀리초(ms)입니다.
 * `restart_delay`: 재시작할 때 둘 시간 간격입니다. 단위는 밀리초(ms)입니다.
