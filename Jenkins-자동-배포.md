@@ -36,7 +36,7 @@ $WORKSPACE/gradlew clean build
 ```
 
 ## jenkins에 `sudo` 권한 주기
-현재는 jenkins에서 root 권한을 사용할 필요가 없지만, 필요하다면 아래 명령어로 `visudo` 파일을 열어 sudo 권한 설정을 해주면 됩니다.
+현재는 Jenkins에서 root 권한을 사용할 필요가 없지만, 필요하다면 아래 명령어로 `visudo` 파일을 열어 sudo 권한 설정을 해주면 됩니다.
 ```shell
 sudo visudo
 ```
@@ -49,3 +49,6 @@ jenkins ALL=(ALL:ALL) NOPASSWD: ALL
 ## Webhook 관련 설정
 참고:
 [docker를 이용한 CI 구축 연습하기 (젠킨스, 슬랙)](https://jojoldu.tistory.com/139)
+
+## 기타
+ * `/var/lib/jenkins/workspace/demo-test` 디렉터리에서 수동으로 `sudo ./gradlew clean build` 명령을 통해 빌드하는 것은 권장하지 않습니다. 만약 부득이하게 이렇게 빌드했을 경우, 반드시 이후 `sudo chown -R jenkins:jenkins build/` 명령으로 소유자를 root에서 jenkins로 돌려줘야 합니다. 그러지 않으면 이후 모든 젠킨스 빌드가 실패합니다.
