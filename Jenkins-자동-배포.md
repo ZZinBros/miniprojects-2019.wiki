@@ -27,7 +27,7 @@ sudo apt-get install jenkins
 
 젠킨스를 AWS instance에 설치하면 기본적으로 8080 port에 젠킨스가 뜹니다. 8080 port로 접근하면 password를 입력하는 페이지가 나오고, AWS instance 어디에 최초 password가 저장되어 있는지 알려줍니다. 초기 패스워드를 복사해서 붙여넣기하고 설치하면 끝!
 
-젠킨스 기본 포트 8080을 바꾸려면 `/etc/default/jenkins`의 설정 파일에서 `HTTP_PORT` 설정값을 고쳐줘야 합니다. 우리는 **8000**을 사용합니다.
+젠킨스에서 사용하는 기본 포트 8080을 바꾸려면 `/etc/default/jenkins`의 설정 파일에서 `HTTP_PORT` 설정값을 고쳐줘야 합니다. 우리는 **8000**을 사용합니다.
 
 ## 빌드 환경 설정
 Build를 위한 Execute Shell 명령어는 다음을 사용합니다. 빌드 이후 실행 등은 전적으로 PM2에 의존합니다. 다시 말해서, 젠킨스는 오직 webhook으로 신호를 받아 빌드 명령을 전달하는 역할만을 수행합니다.
@@ -51,4 +51,4 @@ jenkins ALL=(ALL:ALL) NOPASSWD: ALL
 [docker를 이용한 CI 구축 연습하기 (젠킨스, 슬랙)](https://jojoldu.tistory.com/139)
 
 ## 기타
- * `/var/lib/jenkins/workspace/demo-test` 디렉터리에서 수동으로 `sudo ./gradlew clean build` 명령을 통해 빌드하는 것은 권장하지 않습니다. 만약 부득이하게 이렇게 빌드했을 경우, 반드시 이후 `sudo chown -R jenkins:jenkins build/` 명령으로 소유자를 root에서 jenkins로 돌려줘야 합니다. 그러지 않으면 이후 모든 젠킨스 빌드가 실패합니다.
+ * `/var/lib/jenkins/workspace/demo-test` 디렉터리에서 수동으로 `sudo ./gradlew clean build` 명령을 통해 빌드하는 것은 권장하지 않습니다. 만약 부득이하게 이렇게 빌드했을 경우, 반드시 `sudo chown -R jenkins:jenkins build/` 명령으로 소유자를 `root`에서 `jenkins`로 돌려줘야 합니다. 그러지 않으면 이후 모든 젠킨스 빌드가 실패합니다.
