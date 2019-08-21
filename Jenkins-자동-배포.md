@@ -15,7 +15,7 @@ sudo apt-get update
 sudo apt-get install zulu-11
 ```
 
-- jenkins 설치
+- Jenkins 설치
 ```shell
 wget -q -O - https://pkg.jenkins.io/debian/jenkins.io.key | sudo apt-key add -
 sudo sh -c 'echo deb https://pkg.jenkins.io/debian-stable binary/ > /etc/apt/sources.list.d/jenkins.list'
@@ -35,7 +35,12 @@ Build를 위한 Execute Shell 명령어는 다음을 사용합니다. 빌드 이
 $WORKSPACE/gradlew clean build
 ```
 
-## jenkins에 `sudo` 권한 주기
+빌드가 끝나고 나면, 다음 명령으로 `./build/libs/` 디렉터리에 생성된 jar 파일을 `./out/` 디렉터리로 옮깁니다. `./out/` 디렉터리는 미리 사전에 만들어서 소유자를 `jenkins`로 바꿔둔 디렉터리로, `.gitignore`에 등록되어 있습니다. PM2는 이 디렉터리를 감시하고 있습니다.
+```shell
+cp -f $WORKSPACE/build/libs/* $WORKSPACE/out/
+```
+
+## Jenkins에 `sudo` 권한 주기
 현재는 Jenkins에서 root 권한을 사용할 필요가 없지만, 필요하다면 아래 명령어로 `visudo` 파일을 열어 sudo 권한 설정을 해주면 됩니다.
 ```shell
 sudo visudo
