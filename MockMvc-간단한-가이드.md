@@ -12,7 +12,7 @@
 class FriendControllerTest {
 ```
 
-컨트롤러 클래스 안의 서비스 계층 위에 `@MockBean`을, Controller에는 `@Autowired`를 쓴다.
+컨트롤러 클래스 안의 서비스 계층 위에는 `@MockBean`을, Controller에는 `@Autowired`를 쓴다.
 ```java
     MockMvc mockMvc;
 
@@ -26,7 +26,7 @@ class FriendControllerTest {
     FriendController friendController;
 ```
 
-MockMvc 객체를 만들 Bulider는 다음과 같이 설정한다. 주로 `@BeforeEach` 혹은 `@BeforeAll` 등에서 설정한다.
+MockMvc 객체를 만들 Builder는 다음과 같이 설정한다. 주로 `@BeforeEach` 혹은 `@BeforeAll` 등에서 설정한다.
 ```java
     @BeforeAll
     void setUp() {
@@ -44,8 +44,7 @@ MockMvc 객체를 만들 Bulider는 다음과 같이 설정한다. 주로 `@Befo
 ```java
 given(userService.register(userRequestDto)).willReturn(user);
 ```
-Mocking을 통해 예상되는 입력에 대응하는 출력값을 테스트 코드에서 미리 정의해줄 수 있다. 이를 통해 제어 흐름을 선택적으로 테스트할 수 있다.
-예를 들면 위 `given()`은 컨트롤러 내에서 `register()`가 `userRequestDto`와 같은 입력을 받으면 `user`를 결과값으로 내어준다.
+Mocking을 통해 예상되는 입력에 대응하는 출력값을 테스트 코드에서 미리 정의해줄 수 있다. 이를 통해 제어 흐름을 선택적으로 테스트할 수 있다. 예를 들면 위 `given()`은 컨트롤러 내에서 `register()`가 `userRequestDto`와 같은 입력을 받으면 `user`를 결과값으로 내어준다.
 
 2. `verify()`
 ```java
@@ -70,17 +69,16 @@ final String dtoString = new ObjectMapper()
 
 mockMvc.perform(post("/friends")
     .contentType(MediaType.APPLICATION_JSON_UTF8)
-    .content(dtoString) //@RequestBody로 전달할때
+    .content(dtoString) // @RequestBody로 전달할 때
     .sessionAttr(UserSession.LOGIN_USER, loginUserDto))
     .andExpect(status().isFound());
 ```
 
 ## 주의할 점
-1. MockMvc 테스트를 할 때 설정해주는 입력, 출력 객체는 반드시 `equals()`를 제대로 정의해야 함.    
-2. 로그인이 필요할 때는 반드시 Resolver를 설정해줘야 함.
+1. MockMvc 테스트를 할 때 설정해주는 입력·출력 객체는 반드시 `equals()`를 제대로 정의해야 한다.    
+2. 로그인이 필요할 때는 반드시 Resolver를 설정해줘야 한다.
 
 ## Thymeleaf로 렌더링되는 컨트롤러를 Mock 테스트하려면
-
 예를 들어서 다음과 같은 컨트롤러를 MockMvc로 테스트하려고 생각해 보자. 여기서 `"signup"`은 Thymeleaf 템플릿이다.
 
 ```java
@@ -100,7 +98,7 @@ public class DemoController {
 1. URL Path와 Thymeleaf 템플릿의 이름이 서로 겹치지 않게 바꿔준다.
 2. MockMvc 테스트시 Thymeleaf 템플릿을 해석하게끔 한다.
 
-여기서는 2번 방법에 대해 서술하겠다. 핵심은 `MockMvcBuilders`로 MockMvc 객체를 만들 때 빌더에 `standaloneSetup()` 대신에 `webAppContextSetup()` 메소드를 사용하고, 이 메소드에는 `@Autowired`된 `WebApplicationContext` 객체를 넣어주는 것이다. 해당 객체를 사용하려면 다음과 같이 import한다.
+여기서는 2번 방법에 대해 서술하겠다. 핵심은 `MockMvcBuilders`로 MockMvc 객체를 만들 때 빌더에서 `standaloneSetup()` 대신에 `webAppContextSetup()` 메소드를 사용하고, 이 메소드에는 `@Autowired`된 `WebApplicationContext` 객체를 넣어주는 것이다. 해당 객체를 사용하려면 다음과 같이 import한다.
 
 ```java
 import org.springframework.web.context.WebApplicationContext;
