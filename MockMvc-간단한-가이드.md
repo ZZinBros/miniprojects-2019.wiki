@@ -63,7 +63,7 @@ mockMvc.perform(put("/users/" + BASE_ID) // HTTP Method, URL 지정
     .andExpect(status().is3xxRedirection()); // 상태코드 확인
 ```
 
-4. `MockMvc.perform()`으로 AJAX 통신하는 경우를 테스트하기
+4. `MockMvc.perform()`으로 JSON을 전달할 때 테스트
 ```java
 final String dtoString = new ObjectMapper()
     .writeValueAsString(friendRequestDto);
