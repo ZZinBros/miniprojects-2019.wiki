@@ -8,6 +8,7 @@
 ```java
 @AutoConfigureMockMvc
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.MOCK)
+@TestInstance(value = TestInstance.Lifecycle.PER_CLASS)
 class FriendControllerTest {
 ```
 
@@ -27,7 +28,7 @@ class FriendControllerTest {
 
 MockMvc 객체를 만들 Bulider는 다음과 같이 설정한다. 주로 `@BeforeEach` 혹은 `@BeforeAll` 등에서 설정한다.
 ```java
-    @BeforeEach
+    @BeforeAll
     void setUp() {
         mockMvc = MockMvcBuilders
             .standaloneSetup(friendController) // 위에서 선언한 컨트롤러
