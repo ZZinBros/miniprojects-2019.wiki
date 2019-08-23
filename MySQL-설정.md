@@ -2,9 +2,9 @@
 현재 서버에서는 MySQL 5.7을 사용하고 있다.
 
 ## 설치
-(서버에서는 대충 `apt`로 설치하면 된다는 내용)
+(대충 우리 서버에서는 `apt`로 설치하면 된다는 내용)
 
-설치가 끝난 뒤, `/etc/mysql/mysql.conf.d/mysqld.cnf` 설정 파일 맨 밑에 아래의 3개 줄을 추가한다. 이 설정은 MySQL 5.7 버전에서 유효하다.
+설치가 끝난 뒤, MySQL 서버의 설정 파일인 `/etc/mysql/mysql.conf.d/mysqld.cnf`의 맨 밑에 아래의 3개 줄을 추가한다. 이 설정은 현재 우리가 사용하고 있는 MySQL 5.7 버전에서 유효하다.
 ```ini
 character-set-server = utf8mb4
 collation_server = utf8mb4_unicode_ci
@@ -17,6 +17,7 @@ sudo service mysql restart
 ```
 
 참고:
+ * https://blog.lael.be/post/917
  * https://www.lesstif.com/pages/viewpage.action?pageId=20775198
 
 ## DB 생성
@@ -39,7 +40,6 @@ FLUSH PRIVILEGES;
 ```
 
 참고:
- * https://blog.lael.be/post/917
  * https://dev.mysql.com/doc/refman/5.7/en/create-user.html
  * https://dev.mysql.com/doc/refman/5.7/en/grant.html
 
