@@ -4,13 +4,14 @@
 3. 아래 방법이 절대 정답은 아니다. 다양한 방법이 존재하니 직접 찾아보는 것을 권장한다.
 
 ## 초기 세팅
+클래스 Annotation은 다음과 같이 준다.
 ```java
 @AutoConfigureMockMvc
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.MOCK)
 class FriendControllerTest {
 ```
-초기 어노테이션은 위처럼 주고 쓴다.
 
+컨트롤러 클래스 안의 서비스 계층 위에 `@MockBean`을, Controller에는 `@Autowired`를 쓴다.
 ```java
     MockMvc mockMvc;
 
@@ -23,21 +24,19 @@ class FriendControllerTest {
     @Autowired
     FriendController friendController;
 ```
-컨트롤러 클래스 안의 서비스 계층 위에 `@MockBean`을, Controller에는 `@Autowired`를 쓴다.
 
-
+MockMvc 객체를 만들 Bulider는 다음과 같이 설정한다. 주로 `@BeforeEach` 혹은 `@BeforeAll` 등에서 설정한다.
 ```java
-@BeforeEach
-void setUp() {
-    mockMvc = MockMvcBuilders
-        .standaloneSetup(friendController) // 위에서 선언한 컨트롤러
-        .setControllerAdvice(new UserControllerExceptionAdvice())
-        .setCustomArgumentResolvers(new UserArgumentResolver()) // ArgumentResolver나 Advice도 가능
-        .alwaysDo(print())
-        .build();
-}
+    @BeforeEach
+    void setUp() {
+        mockMvc = MockMvcBuilders
+            .standaloneSetup(friendController) // 위에서 선언한 컨트롤러
+            .setControllerAdvice(new UserControllerExceptionAdvice()) // 예외 발생을 붙잡을 Advice
+            .setCustomArgumentResolvers(new UserArgumentResolver()) // ArgumentResolver나 Advice도 가능
+            .alwaysDo(print())
+            .build();
+    }
 ```
-위와 같이 설정한다. 주로 `@BeforeEach` 혹은 `@BeforeAll` 등에서 설정한다.
 
 ## 주로 쓰는 함수
 1. `given()`
@@ -53,7 +52,7 @@ verify(userService, times(1)).delete(BASE_ID, loginUserDto);
 ```
 컨트롤러가 함수를 제대로 호출하는지 확인할 수 있다. 예를 들어 위의 예시 코드는 `userService.delete()`가 컨트롤러 내에서 1번 호출되는지 확인하는 함수. 첫번째 매개변수에 확인하고 싶은 객체, 두번째에 `times()`로 횟수를 지정한다.
 
-3. `MockMvc.perform()`으로 Form 입력값이 있는 경우를 테스트하기
+3. `MockMvc.perform()`으로 서버에 Form 입력값을 전송하는 경우를 테스트하기
 ```java
 mockMvc.perform(put("/users/" + BASE_ID) // HTTP Method, URL 지정
     .contentType(MediaType.APPLICATION_FORM_URLENCODED) // Form 입력일 때
@@ -63,7 +62,7 @@ mockMvc.perform(put("/users/" + BASE_ID) // HTTP Method, URL 지정
     .andExpect(status().is3xxRedirection()); // 상태코드 확인
 ```
 
-4. `MockMvc.perform()`으로 JSON을 전달할 때 테스트
+4. `MockMvc.perform()`으로 서버에 JSON을 전달하는 경우를 테스트하기
 ```java
 final String dtoString = new ObjectMapper()
     .writeValueAsString(friendRequestDto);
@@ -78,6 +77,66 @@ mockMvc.perform(post("/friends")
 ## 주의할 점
 1. MockMvc 테스트를 할 때 설정해주는 입력, 출력 객체는 반드시 `equals()`를 제대로 정의해야 함.    
 2. 로그인이 필요할 때는 반드시 Resolver를 설정해줘야 함.
+
+## Thymeleaf로 렌더링되는 컨트롤러를 Mock 테스트하려면
+
+예를 들어서 다음과 같은 컨트롤러를 MockMvc로 테스트하려고 생각해 보자. 여기서 `"signup"`은 Thymeleaf 템플릿이다.
+
+```java
+@Controller
+public class DemoController {
+    public DemoController() {}
+
+    @GetMapping("/signup")
+    public String signup() {
+        return "signup";
+    }
+}
+```
+
+지금까지 나온 문서의 내용을 토대로 위 컨트롤러에 대해 MockMvc 테스트 코드를 작성하면 아마도 `Circular view path`…라는 `ServletException`이 발생하여 테스트가 멈출 것이다. 이 문제를 해결하려면 2가지 방법이 있다.
+
+1. URL Path와 Thymeleaf 템플릿의 이름이 서로 겹치지 않게 바꿔준다.
+2. MockMvc 테스트시 Thymeleaf 템플릿을 해석하게끔 한다.
+
+여기서는 2번 방법에 대해 서술하겠다. 핵심은 `MockMvcBuilders`로 MockMvc 객체를 만들 때 빌더에 `standaloneSetup()` 대신에 `webAppContextSetup()` 메소드를 사용하고, 이 메소드에는 `@Autowired`된 `WebApplicationContext` 객체를 넣어주는 것이다. 해당 객체를 사용하려면 다음과 같이 import한다.
+
+```java
+import org.springframework.web.context.WebApplicationContext;
+```
+
+이 방법을 사용하는 예제 테스트 코드는 다음과 같다. import 등은 생략하였다.
+
+```java
+@AutoConfigureMockMvc
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.MOCK)
+@TestInstance(value = TestInstance.Lifecycle.PER_CLASS)
+class DemoControllerTest {
+    private MockMvc mockMvc;
+
+    @Autowired
+    WebApplicationContext wac;
+
+    @Autowired
+    DemoController demoController;
+
+    @BeforeAll
+    void setUp() {
+        mockMvc = MockMvcBuilders
+            .webAppContextSetup(wac)
+            .alwaysDo(print())
+            .build();
+    }
+
+    @Test
+    void signup() throws Exception {
+        mockMvc
+            .perform(get("/signup")
+            .contentType(MediaType.APPLICATION_JSON_UTF8))
+            .andExpect(status().isOk());
+    }
+}
+```
 
 ## 참고
  * Entity 클래스 id가 `null`일 때의 테스트 방법:<br />
