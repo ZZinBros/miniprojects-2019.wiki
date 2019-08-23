@@ -23,3 +23,8 @@ FLUSH PRIVILEGES;
 참고:
  * https://blog.lael.be/post/917
  * https://dev.mysql.com/doc/refman/5.7/en/grant.html
+
+## DB 삭제
+개발중인 서버 애플리케이션에서 DB 구조가 바뀌었을 때, 기존 DB 구조가 문제가 될 가능성이 있다. 그럴 때는 다음 링크를 참조하여 DB를 삭제해야 할 수도 있다. 하지만 이는 최후의 수단이므로 반드시 신중하여야 한다.
+
+https://dev.mysql.com/doc/refman/5.7/en/drop-database.html
