@@ -33,7 +33,7 @@ MockMvc 객체를 만들 Bulider는 다음과 같이 설정한다. 주로 `@Befo
             .standaloneSetup(friendController) // 위에서 선언한 컨트롤러
             .setControllerAdvice(new UserControllerExceptionAdvice()) // 예외 발생을 붙잡을 Advice
             .setCustomArgumentResolvers(new UserArgumentResolver()) // ArgumentResolver나 Advice도 가능
-            .alwaysDo(print())
+            .alwaysDo(print()) // 테스트 중에 각종 정보를 콘솔에 출력
             .build();
     }
 ```
@@ -115,7 +115,7 @@ class DemoControllerTest {
     private MockMvc mockMvc;
 
     @Autowired
-    WebApplicationContext wac;
+    WebApplicationContext context;
 
     @Autowired
     DemoController demoController;
@@ -123,7 +123,7 @@ class DemoControllerTest {
     @BeforeAll
     void setUp() {
         mockMvc = MockMvcBuilders
-            .webAppContextSetup(wac)
+            .webAppContextSetup(context)
             .alwaysDo(print())
             .build();
     }
