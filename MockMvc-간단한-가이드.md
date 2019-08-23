@@ -84,7 +84,7 @@ userService.delete()```가 컨트롤러 내에서 한번 호출되는지 확인�
 
 ## 참고 사이트
 
-- Entity 클래스 id null일 때 해결 방법
+- Entity 클래스 id null일 때 테스트 방법
 https://medium.com/@geminikim/%EA%B0%9C%EC%9D%B8%EC%B7%A8%ED%96%A5-jpa-%EC%82%AC%EC%9A%A9%EA%B8%B0-2%ED%8E%B8-entity-with-getter-setter-and-test-a0305af69090
 
 
