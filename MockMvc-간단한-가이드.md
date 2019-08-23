@@ -82,3 +82,10 @@ userService.delete()```가 컨트롤러 내에서 한번 호출되는지 확인�
 1. MockMvc 테스트를 할 때 설정해주는 입력, 출력 객체는 반드시 ```equals()```를 제대로 정의해야 함.    
 2. 로그인이 필요할 때는 반드시 Resolver를 설정해줘야 함
 
+## 참고 사이트
+
+- Entity 클래스 id null일 때 해결 방법
+https://medium.com/@geminikim/%EA%B0%9C%EC%9D%B8%EC%B7%A8%ED%96%A5-jpa-%EC%82%AC%EC%9A%A9%EA%B8%B0-2%ED%8E%B8-entity-with-getter-setter-and-test-a0305af69090
+
+
+
