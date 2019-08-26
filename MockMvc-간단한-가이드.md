@@ -44,7 +44,19 @@ MockMvc 객체를 만들 Builder는 다음과 같이 설정한다. 주로 `@Befo
 ```java
 given(userService.register(userRequestDto)).willReturn(user);
 ```
-Mocking을 통해 예상되는 입력에 대응하는 출력값을 테스트 코드에서 미리 정의해줄 수 있다. 이를 통해 제어 흐름을 선택적으로 테스트할 수 있다. 예를 들면 위 `given()`은 컨트롤러 내에서 `register()`가 `userRequestDto`와 같은 입력을 받으면 `user`를 결과값으로 내어준다.
+Mocking을 통해 예상되는 입력에 대응하는 출력값을 테스트 코드에서 미리 정의해줄 수 있다. 이를 통해 제어 흐름을 선택적으로 테스트할 수 있다. 예를 들면 위 `given()`은 컨트롤러 내에서 `userService.register()`가 `userRequestDto`와 같은 입력을 받으면 `user`를 결과값으로 내어준다.
+
+때로는 `userService.register()` 메소드가 어떤 값을 받아도 항상 `user` 객체를 반환하게끔 하고 싶을 때가 있을 것이다. 특히 테스트를 단순하게 만들기 위해서 이럴 필요가 있는데, 이럴 때는 인자 넣는 곳에 그냥 `any()`라고 넣어주면 된다.
+```java
+given(userService.register(any())).willReturn(user);
+```
+
+`any()`는 다음과 같이 static import하면 쓸 수 있다.
+```java
+import static org.mockito.ArgumentMatchers.any;
+```
+
+비슷한 것으로 `anyBoolean()`이나 `anyInt()`, `anyString()`, `anyList()`과 같은 여러 가지가 Mockito에 준비되어 있으므로, 그냥 편하게 가져다 쓰면 된다.
 
 2. `verify()`
 ```java
@@ -74,9 +86,19 @@ mockMvc.perform(post("/friends")
     .andExpect(status().isFound());
 ```
 
+5. `MockMvc.perform()`으로 서버에서 JSON을 받아오는 경우를 테스트하기
+```java
+mockMvc.perform(get(MAPPING_BY_POST_PATH + MOCK_ID))
+    .andExpect(status().isOk())
+    .andExpect(jsonPath("$.[0].contents", is("comment1")))
+    .andExpect(jsonPath("$.[1].contents", is("comment2")))
+    .andExpect(jsonPath("$.[2].contents", is("comment3")));
+```
+위와 같이 `jsonPath()`를 사용하면 된다.
+
 ## 주의할 점
 1. MockMvc 테스트를 할 때 설정해주는 입력·출력 객체는 반드시 `equals()`를 제대로 정의해야 한다.    
-2. 로그인이 필요할 때는 반드시 Resolver를 설정해줘야 한다.
+2. MockMvc 빌더에서 `standaloneSetup()`을 사용하는데 로그인이 필요할 때는 반드시 이를 처리해 줄 Resolver를 설정해줘야 한다.
 
 ## Thymeleaf로 렌더링되는 컨트롤러를 Mock 테스트하려면
 예를 들어서 다음과 같은 컨트롤러를 MockMvc로 테스트하려고 생각해 보자. 여기서 `"signup"`은 Thymeleaf 템플릿이다.
@@ -136,6 +158,7 @@ class DemoControllerTest {
     }
 }
 ```
+이 방식은 로그인이 필요한 테스트가 있을 때도 별도로 Resolver를 설정해줄 필요가 없다.
 
 ## 참고
  * Entity 클래스 id가 `null`일 때의 테스트 방법:<br />
